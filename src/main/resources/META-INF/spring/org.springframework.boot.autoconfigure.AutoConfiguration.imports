@@ -1,0 +1,2 @@
+io.foco.versionedauthz.autoconfigure.AuthzAutoConfiguration
+io.foco.versionedauthz.autoconfigure.CacheConfiguration
