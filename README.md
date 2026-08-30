@@ -6,9 +6,6 @@ Cache distribuído de autorização com snapshots de permissões versionados par
 
 Chamar um serviço de identidade a cada requisição adiciona latência e acopla a disponibilidade da requisição àquele serviço. Um cache local ajuda, mas a revogação de permissões se torna um problema de invalidação distribuída. Este starter combina snapshots de permissões, um cache local versionado, versões monotônicas por tenant, notificações RabbitMQ e atualizações periódicas de versão via Redis.
 
-> [!IMPORTANT]
-> Este projeto atualmente não declara um repositório público de artefatos no build. As coordenadas Maven abaixo descrevem o artefato gerado neste repositório; instale-o ou publique-o em um repositório disponível para sua aplicação antes de consumi-lo.
-
 ## Conteúdo
 
 - [Por quê](#por-quê)
@@ -60,21 +57,17 @@ Para `can(UUID userId, UUID tenantId, String permission)` ou `decide(...)`:
 
 ## Início rápido
 
-Compile e instale o código-fonte atual localmente:
-
-```bash
-./mvnw install
-```
-
-Em seguida, use as coordenadas declaradas por este projeto:
+Adicione a dependência publicada no Maven Central:
 
 ```xml
 <dependency>
-    <groupId>io.foco.versionedauthz</groupId>
+    <groupId>io.github.yuri-silva2</groupId>
     <artifactId>spring-versioned-authz</artifactId>
     <version>1.2.4</version>
 </dependency>
 ```
+
+Não é necessário configurar um repositório Maven adicional.
 
 O projeto tem como alvo Java 21 e usa Spring Boot 4.0.1 como parent.
 

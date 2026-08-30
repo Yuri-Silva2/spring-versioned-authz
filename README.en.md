@@ -6,9 +6,6 @@ Distributed authorization caching with versioned permission snapshots for Spring
 
 Calling an identity service on every request adds latency and couples request availability to that service. A local cache helps, but permission revocation becomes a distributed invalidation problem. This starter combines permission snapshots, a versioned local cache, monotonic tenant versions, RabbitMQ notifications, and periodic Redis version refreshes.
 
-> [!IMPORTANT]
-> This project currently declares no public artifact repository in its build. The Maven coordinates below describe the artifact built from this repository; install or publish it through a repository available to your application before consuming it.
-
 ## Contents
 
 - [Why](#why)
@@ -60,21 +57,17 @@ For `can(UUID userId, UUID tenantId, String permission)` or `decide(...)`:
 
 ## Quick start
 
-Build and install the current source locally:
-
-```bash
-./mvnw install
-```
-
-Then use the coordinates declared by this project:
+Add the published Maven Central dependency:
 
 ```xml
 <dependency>
-    <groupId>io.foco.versionedauthz</groupId>
+    <groupId>io.github.yuri-silva2</groupId>
     <artifactId>spring-versioned-authz</artifactId>
     <version>1.2.4</version>
 </dependency>
 ```
+
+No additional Maven repository configuration is required.
 
 The project targets Java 21 and uses Spring Boot 4.0.1 as its parent.
 
